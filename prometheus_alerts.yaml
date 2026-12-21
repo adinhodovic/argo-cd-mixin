@@ -5,7 +5,7 @@
     "annotations":
       "dashboard_url": "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server={{ $labels.dest_server }}&var-project={{ $labels.project }}&var-application={{ $labels.name }}"
       "description": "Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} had at least one sync attempt fail with phase {{ $labels.phase }} in the last 10m."
-      "summary": "ArgoCD application sync failed."
+      "summary": "ArgoCD application '{{ $labels.name }}' sync failed."
     "expr": |
       sum(
         round(
@@ -16,7 +16,7 @@
             }[10m]
           )
         )
-      ) by (cluster, job, dest_server, project, name, phase) > 0
+      ) by (cluster, namespace, job, dest_server, project, name, phase) > 0
     "for": "1m"
     "labels":
       "severity": "warning"
@@ -24,7 +24,7 @@
     "annotations":
       "dashboard_url": "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server={{ $labels.dest_server }}&var-project={{ $labels.project }}&var-application={{ $labels.name }}"
       "description": "Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has reported health status {{ $labels.health_status }} for at least 15m."
-      "summary": "ArgoCD application is unhealthy."
+      "summary": "ArgoCD application '{{ $labels.name }}' is unhealthy."
     "expr": |
       sum(
         argocd_app_info{
@@ -32,7 +32,7 @@
           health_status!~"Healthy|Progressing",
           name!~""
         }
-      ) by (cluster, job, dest_server, project, name, health_status)
+      ) by (cluster, namespace, job, dest_server, project, name, health_status)
       > 0
     "for": "15m"
     "labels":
@@ -41,14 +41,14 @@
     "annotations":
       "dashboard_url": "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server={{ $labels.dest_server }}&var-project={{ $labels.project }}&var-application={{ $labels.name }}"
       "description": "Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has reported sync status {{ $labels.sync_status }} for at least 15m."
-      "summary": "ArgoCD application is out of sync."
+      "summary": "ArgoCD application '{{ $labels.name }}' is out of sync."
     "expr": |
       sum(
         argocd_app_info{
           job=~"(argocd|argo-cd).*",
           sync_status!="Synced"
         }
-      ) by (cluster, job, dest_server, project, name, sync_status)
+      ) by (cluster, namespace, job, dest_server, project, name, sync_status)
       > 0
     "for": "15m"
     "labels":
@@ -57,7 +57,7 @@
     "annotations":
       "dashboard_url": "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server={{ $labels.dest_server }}&var-project={{ $labels.project }}&var-application={{ $labels.name }}"
       "description": "Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has had auto-sync disabled for at least 2h."
-      "summary": "ArgoCD application auto-sync is disabled."
+      "summary": "ArgoCD application '{{ $labels.name }}' auto-sync is disabled."
     "expr": |
       sum(
         argocd_app_info{
@@ -65,7 +65,7 @@
           autosync_enabled!="true",
           name!~""
         }
-      ) by (cluster, job, dest_server, project, name, autosync_enabled)
+      ) by (cluster, namespace, job, dest_server, project, name, autosync_enabled)
       > 0
     "for": "2h"
     "labels":
@@ -74,7 +74,7 @@
     "annotations":
       "dashboard_url": "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server={{ $labels.dest_server }}&var-project={{ $labels.project }}&var-application={{ $labels.name }}"
       "description": "Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has remained in health status Progressing for more than 1h."
-      "summary": "ArgoCD application rollout is still progressing."
+      "summary": "ArgoCD application '{{ $labels.name }}' rollout is still progressing."
     "expr": |
       sum(
         argocd_app_info{
@@ -82,7 +82,7 @@
           health_status="Progressing",
           name!~""
         }
-      ) by (cluster, job, dest_server, project, name, health_status)
+      ) by (cluster, namespace, job, dest_server, project, name, health_status)
       > 0
     "for": "1h"
     "labels":
@@ -102,7 +102,7 @@
             }[10m]
           )
         )
-      ) by (cluster, job, exported_service, succeeded) > 0
+      ) by (cluster, namespace, job, exported_service, succeeded) > 0
     "for": "1m"
     "labels":
       "severity": "warning"
