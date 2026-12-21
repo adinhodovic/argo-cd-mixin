@@ -16,13 +16,14 @@ tests:
         exp_alerts:
           - exp_labels:
               severity: warning
+              namespace: ci-cd
               job: argo-cd-argocd-application-controller-metrics
               dest_server: https://kubernetes.default.svc
               project: ops
               name: ci-cd
               sync_status: OutOfSync
             exp_annotations:
-              summary: "ArgoCD application is out of sync."
+              summary: "ArgoCD application 'ci-cd' is out of sync."
               description: "Application https://kubernetes.default.svc/ops/ci-cd has reported sync status OutOfSync for at least 15m."
               dashboard_url: "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server=https://kubernetes.default.svc&var-project=ops&var-application=ci-cd"
   - interval: 5m
@@ -37,13 +38,14 @@ tests:
         exp_alerts:
           - exp_labels:
               severity: warning
+              namespace: ci-cd
               job: argo-cd-argocd-application-controller-metrics
               dest_server: https://kubernetes.default.svc
               project: ops
               name: ci-cd
               health_status: Degraded
             exp_annotations:
-              summary: "ArgoCD application is unhealthy."
+              summary: "ArgoCD application 'ci-cd' is unhealthy."
               description: "Application https://kubernetes.default.svc/ops/ci-cd has reported health status Degraded for at least 15m."
               dashboard_url: "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server=https://kubernetes.default.svc&var-project=ops&var-application=ci-cd"
   - interval: 5m
@@ -58,13 +60,14 @@ tests:
         exp_alerts:
           - exp_labels:
               severity: warning
+              namespace: ci-cd
               job: argo-cd-argocd-application-controller-metrics
               dest_server: https://kubernetes.default.svc
               project: ops
               name: ci-cd
               autosync_enabled: false
             exp_annotations:
-              summary: "ArgoCD application auto-sync is disabled."
+              summary: "ArgoCD application 'ci-cd' auto-sync is disabled."
               description: "Application https://kubernetes.default.svc/ops/ci-cd has had auto-sync disabled for at least 2h."
               dashboard_url: "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server=https://kubernetes.default.svc&var-project=ops&var-application=ci-cd"
   - interval: 5m
@@ -79,13 +82,14 @@ tests:
         exp_alerts:
           - exp_labels:
               severity: warning
+              namespace: ci-cd
               job: argo-cd-argocd-application-controller-metrics
               dest_server: https://kubernetes.default.svc
               project: ops
               name: ci-cd
               phase: "Failed"
             exp_annotations:
-              summary: "ArgoCD application sync failed."
+              summary: "ArgoCD application 'ci-cd' sync failed."
               description: "Application https://kubernetes.default.svc/ops/ci-cd had at least one sync attempt fail with phase Failed in the last 10m."
               dashboard_url: "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server=https://kubernetes.default.svc&var-project=ops&var-application=ci-cd"
   - interval: 5m
@@ -100,6 +104,7 @@ tests:
         exp_alerts:
           - exp_labels:
               severity: warning
+              namespace: ci-cd
               job: argo-cd-argocd-notifications-controller-metrics
               exported_service: grafana
               succeeded: false
@@ -119,13 +124,14 @@ tests:
         exp_alerts:
           - exp_labels:
               severity: warning
+              namespace: ci-cd
               job: argo-cd-argocd-application-controller-metrics
               dest_server: https://kubernetes.default.svc
               project: ops
               name: ci-cd
               health_status: Progressing
             exp_annotations:
-              summary: "ArgoCD application rollout is still progressing."
+              summary: "ArgoCD application 'ci-cd' rollout is still progressing."
               description: "Application https://kubernetes.default.svc/ops/ci-cd has remained in health status Progressing for more than 1h."
               dashboard_url: "https://grafana.com/d/argo-cd-application-overview-kask/argocd-application-overview?var-dest_server=https://kubernetes.default.svc&var-project=ops&var-application=ci-cd"
   # Operational health alert tests

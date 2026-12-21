@@ -11,7 +11,7 @@
   // Helper function: build label string based on groupByApplication flag
   local buildLabels(groupByApp) =
     if groupByApp then
-      '%(clusterLabel)s, job, dest_server, project, name' % $._config
+      '%(clusterLabel)s, namespace, job, dest_server, project, name' % $._config
     else
       'job, dest_server, project',
 
@@ -49,7 +49,7 @@
                 severity: alertConfig.severity,
               },
               annotations: {
-                summary: if groupByApp then 'ArgoCD application sync failed.' else 'ArgoCD application syncs failed.',
+                summary: if groupByApp then "ArgoCD application '{{ $labels.name }}' sync failed." else 'ArgoCD application syncs failed.',
                 description: if groupByApp then
                   'Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} had at least one sync attempt fail with phase {{ $labels.phase }} in the last %s.' % alertConfig.interval
                 else
@@ -88,7 +88,7 @@
                 severity: alertConfig.severity,
               },
               annotations: {
-                summary: if groupByApp then 'ArgoCD application is unhealthy.' else 'ArgoCD applications are unhealthy.',
+                summary: if groupByApp then "ArgoCD application '{{ $labels.name }}' is unhealthy." else 'ArgoCD applications are unhealthy.',
                 description: if groupByApp then
                   'Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has reported health status {{ $labels.health_status }} for at least %s.' % alertConfig.interval
                 else
@@ -124,7 +124,7 @@
                 severity: alertConfig.severity,
               },
               annotations: {
-                summary: if groupByApp then 'ArgoCD application is out of sync.' else 'ArgoCD applications are out of sync.',
+                summary: if groupByApp then "ArgoCD application '{{ $labels.name }}' is out of sync." else 'ArgoCD applications are out of sync.',
                 description: if groupByApp then
                   'Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has reported sync status {{ $labels.sync_status }} for at least %s.' % alertConfig.interval
                 else
@@ -162,7 +162,7 @@
                 severity: alertConfig.severity,
               },
               annotations: {
-                summary: if groupByApp then 'ArgoCD application state is unknown.' else 'ArgoCD application states are unknown.',
+                summary: if groupByApp then "ArgoCD application '{{ $labels.name }}' state is unknown." else 'ArgoCD application states are unknown.',
                 description: if groupByApp then
                   'Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has reported sync status Unknown for at least %s.' % alertConfig.interval
                 else
@@ -200,7 +200,7 @@
                 severity: alertConfig.severity,
               },
               annotations: {
-                summary: if groupByApp then 'ArgoCD application auto-sync is disabled.' else 'ArgoCD applications have auto-sync disabled.',
+                summary: if groupByApp then "ArgoCD application '{{ $labels.name }}' auto-sync is disabled." else 'ArgoCD applications have auto-sync disabled.',
                 description: if groupByApp then
                   'Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has had auto-sync disabled for at least %s.' % alertConfig.interval
                 else
@@ -238,7 +238,7 @@
                 severity: alertConfig.severity,
               },
               annotations: {
-                summary: if groupByApp then 'ArgoCD application rollout is still progressing.' else 'ArgoCD application rollouts are still progressing.',
+                summary: if groupByApp then "ArgoCD application '{{ $labels.name }}' rollout is still progressing." else 'ArgoCD application rollouts are still progressing.',
                 description: if groupByApp then
                   'Application {{ $labels.dest_server }}/{{ $labels.project }}/{{ $labels.name }} has remained in health status Progressing for more than %s.' % alertConfig['for']
                 else
@@ -261,7 +261,7 @@
                     }[%(interval)s]
                   )
                 )
-              ) by (%(clusterLabel)s, job, exported_service, succeeded) > 0
+              ) by (%(clusterLabel)s, namespace, job, exported_service, succeeded) > 0
             ||| % (
               $._config
               {
